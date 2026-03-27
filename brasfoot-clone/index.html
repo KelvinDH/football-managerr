@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>BrasFoot Pro - Gerenciador de Futebol Brasileiro</title>
+  <meta name="description"
+    content="O melhor simulador de gerenciamento de futebol brasileiro. Gerencie seu time, conquiste campeonatos e monte o elenco dos sonhos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- ===== SCREENS ===== -->
+  <div id="app">
+
+    <!-- SCREEN: SPLASH / MAIN MENU -->
+    <div id="screen-menu" class="screen active">
+      <div class="menu-bg">
+        <div class="menu-particles" id="particles"></div>
+        <div class="menu-center">
+          <div class="logo-wrap">
+            <div class="logo-icon">⚽</div>
+            <h1 class="logo-title">BrasFoot<span>Pro</span></h1>
+            <p class="logo-subtitle">Gerenciador de Futebol Brasileiro</p>
+          </div>
+          <div class="menu-buttons">
+            <button class="btn-menu btn-primary" id="btn-new-game">🏆 Novo Jogo</button>
+            <button class="btn-menu btn-secondary" id="btn-load-game">💾 Continuar</button>
+            <button class="btn-menu btn-ghost" id="btn-about">ℹ️ Sobre</button>
+          </div>
+          <div class="menu-version">v1.0 · 2026</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN: TEAM SELECTION -->
+    <div id="screen-select-team" class="screen">
+      <div class="screen-header">
+        <button class="btn-back" id="btn-back-menu">← Voltar</button>
+        <h2>Escolha seu Time</h2>
+        <div></div>
+      </div>
+      <div class="search-bar-wrap">
+        <input type="text" id="team-search" placeholder="🔍 Buscar time..." class="search-input" />
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-serie="all">Todos</button>
+          <button class="filter-tab" data-serie="A">Série A</button>
+          <button class="filter-tab" data-serie="B">Série B</button>
+        </div>
+      </div>
+      <div id="teams-grid" class="teams-grid"></div>
+    </div>
+
+    <!-- SCREEN: MAIN DASHBOARD -->
+    <div id="screen-dashboard" class="screen">
+      <div class="top-bar">
+        <div class="top-bar-team">
+          <span class="top-team-badge" id="top-badge">🟡</span>
+          <div>
+            <div class="top-team-name" id="top-team-name">Flamengo</div>
+            <div class="top-team-info" id="top-season-info">Temporada 2026 · Rodada 1</div>
+          </div>
+        </div>
+        <div class="top-bar-stats">
+          <div class="top-stat">
+            <span class="top-stat-icon">💰</span>
+            <span id="top-money">R$ 0</span>
+          </div>
+          <div class="top-stat">
+            <span class="top-stat-icon">⭐</span>
+            <span id="top-fame">0</span>
+          </div>
+          <button class="btn-savecode" id="btn-save-code" title="Gerar código de save portátil">💾</button>
+        </div>
+      </div>
+
+      <!-- Bottom Nav -->
+      <nav class="bottom-nav">
+        <button class="nav-btn active" data-tab="home">🏠<span>Início</span></button>
+        <button class="nav-btn" data-tab="squad">👕<span>Elenco</span></button>
+        <button class="nav-btn" data-tab="championship">🏆<span>Campeonato</span></button>
+        <button class="nav-btn" data-tab="market">💸<span>Mercado</span></button>
+        <button class="nav-btn" data-tab="finance">📊<span>Finanças</span></button>
+      </nav>
+
+      <!-- Tab: HOME -->
+      <div class="tab-content active" id="tab-home">
+        <div class="home-grid">
+          <div class="home-card next-match-card" id="next-match-card">
+            <div class="card-label">📅 Próximo Jogo</div>
+            <div id="next-match-content"></div>
+            <button class="btn-play" id="btn-play-round">▶ Iniciar Rodada</button>
+          </div>
+          <div class="home-card stats-card">
+            <div class="card-label">📈 Desempenho</div>
+            <div id="team-stats-summary"></div>
+          </div>
+          <div class="home-card news-card">
+            <div class="card-label">📰 Últimas Notícias</div>
+            <div id="news-feed"></div>
+          </div>
+          <div class="home-card morale-card">
+            <div class="card-label">💪 Estado do Clube</div>
+            <div id="club-morale"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: SQUAD -->
+      <div class="tab-content" id="tab-squad">
+        <div class="squad-header">
+          <h3>Meu Elenco</h3>
+          <div class="squad-overall" id="squad-overall"></div>
+        </div>
+        <div id="squad-list" class="squad-list"></div>
+      </div>
+
+      <!-- Tab: CHAMPIONSHIP -->
+      <div class="tab-content" id="tab-championship">
+        <div class="champ-tabs">
+          <button class="champ-tab active" data-champ="brasileirao">Brasileirão</button>
+          <button class="champ-tab" data-champ="copa">Copa do Brasil</button>
+          <button class="champ-tab" data-champ="history">Rodadas</button>
+          <button class="champ-tab" data-champ="libertadores">Libertadores</button>
+        </div>
+        <div id="champ-content"></div>
+      </div>
+
+      <!-- Tab: MARKET -->
+      <div class="tab-content" id="tab-market">
+        <div class="market-header">
+          <h3>Mercado de Jogadores</h3>
+          <input type="text" id="market-search" placeholder="🔍 Buscar jogador..." class="search-input" />
+        </div>
+        <div class="market-filters">
+          <button class="mf-btn active" data-pos="all">Todos</button>
+          <button class="mf-btn" data-pos="GOL">Goleiro</button>
+          <button class="mf-btn" data-pos="ZAG">Zagueiro</button>
+          <button class="mf-btn" data-pos="LAT">Lateral</button>
+          <button class="mf-btn" data-pos="MEI">Meio</button>
+          <button class="mf-btn" data-pos="ATA">Atacante</button>
+        </div>
+        <div id="market-list" class="market-list"></div>
+      </div>
+
+      <!-- Tab: FINANCE -->
+      <div class="tab-content" id="tab-finance">
+        <div id="finance-content" class="finance-content"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: Match Animation -->
+    <div id="modal-match" class="modal hidden">
+      <div class="modal-inner match-modal">
+        <div class="match-header">
+          <span class="match-modal-label">⚽ INICIANDO PARTIDA</span>
+        </div>
+        <div class="match-teams-display">
+          <div class="match-team-side" id="match-home-side"></div>
+          <div class="match-score-box">
+            <span id="anim-score-home">0</span>
+            <span class="score-sep">×</span>
+            <span id="anim-score-away">0</span>
+          </div>
+          <div class="match-team-side" id="match-away-side"></div>
+        </div>
+        <div class="match-progress-bar-wrap">
+          <div class="match-progress-bar" id="match-progress-bar"></div>
+          <span class="match-minute" id="match-minute">0'</span>
+        </div>
+        <div id="match-events-log" class="match-events-log"></div>
+        <div id="match-result-summary" class="match-result-summary hidden">
+          <h3>Resultado Final</h3>
+          <div id="match-final-score" class="match-final-score"></div>
+          <div id="round-results-list" class="round-results-list"></div>
+          <button class="btn-primary" id="btn-close-match">Continuar ➡</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: Player Detail -->
+    <div id="modal-player" class="modal hidden">
+      <div class="modal-inner player-modal">
+        <button class="modal-close" id="close-player-modal">✕</button>
+        <div id="player-detail-content"></div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast hidden"></div>
+
+  </div><!-- #app -->
+
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/market.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
